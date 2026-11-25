@@ -26,7 +26,7 @@ Otterway brings together a mobile interface, a live routing map, and a phone-bas
 1. **Start where you are.** Allow location access so the standalone map can use your phone’s GPS.
 2. **Choose your destination.** Enter where you need to go and request driving directions.
 3. **Hear the next turn.** Start browser voice guidance to hear route instructions aloud.
-4. **Talk to Ollie.** Use the separate Twilio phone prototype to speak with an AI guide powered by Qwen running on the ASUS Ascent GX10.
+4. **Talk to Ollie.** Use the separate Twilio phone prototype to speak with an AI guide powered by Qwen running on the Dell Pro Max GB10 AI Workstation.
 
 These components demonstrate the experience we want to bring together: visual navigation and conversational guidance in one mobile flow.
 
@@ -38,14 +38,14 @@ During each conversation:
 
 1. **Twilio captures your speech** and converts it into text.
 2. **The Python phone agent sends your message and conversation history to Qwen.**
-3. **Qwen generates Ollie’s response on the ASUS Ascent GX10.**
+3. **Qwen generates Ollie’s response on the Dell Pro Max GB10 AI Workstation.**
 4. **Twilio reads the response aloud** and listens for your next turn.
 
 The current phone prototype uses a fixed test location. Live route lookup during a call is not available on `main`.
 
-## Powered by the ASUS Ascent GX10
+## Powered by the Dell Pro Max GB10 AI Workstation
 
-We ran **Qwen3-VL-8B-Instruct** on the **ASUS Ascent GX10**, powered by the **NVIDIA GB10 Grace Blackwell Superchip**.
+We ran **Qwen3-VL-8B-Instruct** on the **Dell Pro Max GB10 AI Workstation**, powered by the **NVIDIA GB10 Grace Blackwell Superchip**.
 
 The GX10 handled the model inference behind Ollie’s replies. Our Python agent connected to the Qwen server through an OpenAI-compatible client, sending the caller’s transcribed message and conversation history to the model.
 
@@ -53,14 +53,14 @@ This gave each part of the system a clear role:
 
 | Component | Role |
 | --- | --- |
-| **ASUS Ascent GX10 / NVIDIA GB10** | Runs Qwen and generates Ollie’s responses |
+| **Dell Pro Max GB10 AI Workstation / NVIDIA GB10** | Runs Qwen and generates Ollie’s responses |
 | **Qwen3-VL-8B-Instruct** | Processes the conversation and produces text replies |
 | **Python phone agent** | Coordinates messages, conversation history, and model requests |
 | **Twilio Voice** | Handles the phone call, speech transcription, and spoken playback |
 
 Although Qwen3-VL supports vision, this prototype uses **text-based conversation**. Twilio handles the audio; Qwen generates the reply.
 
-[Learn more about the ASUS Ascent GX10](https://www.asus.com/displays-desktops/mini-pcs/ascent-series/asus-ascent-gx10/)
+[Learn more about the Dell Pro Max GB10 AI Workstation](https://www.asus.com/displays-desktops/mini-pcs/ascent-series/asus-ascent-gx10/)
 
 ## Design & AI interaction
 
@@ -100,7 +100,7 @@ The AI interaction extends that experience beyond the screen. The phone agent in
 | Phone integration | Twilio Voice |
 | Phone agent | Python, Flask, OpenAI-compatible client |
 | AI model | Qwen3-VL-8B-Instruct |
-| AI hardware | ASUS Ascent GX10 with NVIDIA GB10 Grace Blackwell Superchip |
+| AI hardware | Dell Pro Max GB10 AI Workstation with NVIDIA GB10 Grace Blackwell Superchip |
 | Local webhook tunnel | ngrok |
 
 ## Architecture
@@ -130,7 +130,7 @@ flowchart TD
         Caller -->|"Speech"| Twilio["Twilio Voice"]
         Twilio -->|"Transcribed text<br/>Webhook via ngrok"| Agent["Python / Flask agent<br/>Conversation history"]
 
-        subgraph Hardware["ASUS Ascent GX10 · NVIDIA GB10"]
+        subgraph Hardware["Dell Pro Max GB10 AI Workstation · NVIDIA GB10"]
             Qwen["Qwen3-VL-8B-Instruct"]
         end
 
